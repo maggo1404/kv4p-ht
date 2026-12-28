@@ -77,7 +77,8 @@ jobs:
   privacy:
     needs: changes
     if: needs.changes.outputs.apple == 'true'
-    runs-on: xcode-27
+    # Only git, grep and awk: it leaves the few Macs that run at once to the jobs that need one.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
